@@ -67,6 +67,15 @@ docker compose up --build
 
 Abra `http://localhost:5173`. A API documentada fica em `http://localhost:8000/docs`. Também é possível iniciar frontend e backend separadamente usando Python 3.11+ e Node.js 20+.
 
+## Testes
+
+```bash
+python3 -m unittest discover -s backend/tests -v
+node --test frontend/tests/*.test.mjs
+```
+
+O backend (`backend/tests/test_limits.py`) confere escape de identificadores e literais SQL, normalização de colunas, teto de upload de 20 MB, formatos aceitos (CSV/Excel), CORS restrito ao frontend local e consultas somente leitura com limites. O frontend (`frontend/tests/smoke.test.mjs`) confere que todas as chamadas usam o proxy `/api` da mesma origem e que o modo demonstração é explícito quando a API está indisponível. CI: o workflow ainda precisa ser adicionado manualmente pela interface do GitHub.
+
 ## Tecnologias
 
 **Frontend:** React, TypeScript, Vite, Recharts, Lucide  
